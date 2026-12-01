@@ -1,0 +1,79 @@
+[project]
+name = "backend"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+dependencies = [
+    "fastapi[standard]>=0.141.1",
+    "uvicorn[standard]",
+    "arq",
+    "sse-starlette",
+    "pydantic",
+    "pydantic-settings",
+    "python-dotenv",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "alembic",
+    "redis",
+    "boto3",
+    "meilisearch-python-sdk",
+    "qdrant-client",
+    "docling",
+    "torch",
+    "torchvision",
+    "onnxruntime",
+    "pandas",
+    "openpyxl",
+    "openai",
+    "httpx",
+    "tenacity",
+    "pyjwt",
+    "python-json-logger",
+    "prometheus-client",
+    "prometheus-fastapi-instrumentator",
+    "tiktoken",
+    "pyyaml",
+    "rich",
+    "argon2-cffi>=25.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+    "pre-commit",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/**" = ["E402", "F401"]
+"scripts/**" = ["E402", "F401"]
+"tests/conftest.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

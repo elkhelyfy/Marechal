@@ -1,0 +1,55 @@
+meta:
+  version: 1
+  corpus: marechal-v1
+
+questions:
+  - id: q001
+    question: "REPLACE ME — a factual question whose answer is in one chunk."
+    kind: answerable
+    expects:
+      mentions: ["a distinctive term from the correct answer"]
+      source_contains: "filename-or-fragment.pdf"
+    tags: [single-hop]
+
+  - id: q002
+    question: "REPLACE ME — an answer that requires combining two documents."
+    kind: answerable
+    expects:
+      mentions: ["term-from-doc-a", "term-from-doc-b"]
+    tags: [multi-hop]
+
+  - id: q003
+    question: "REPLACE ME — an answer that lives in a table, not prose."
+    kind: answerable
+    expects:
+      mentions: ["a value from the table"]
+    tags: [table, parser-sensitive]
+
+  - id: q004
+    question: "استبدل هذا — سؤال باللغة العربية للتحقق من التقسيم اللغوي"
+    kind: answerable
+    expects:
+      mentions: ["مصطلح مميز"]
+    tags: [arabic, lexical]
+
+  - id: q005
+    question: "REPLACE ME — a question containing an exact identifier or code."
+    kind: answerable
+    expects:
+      mentions: ["THE-EXACT-ID"]
+    tags: [exact-match, lexical]
+
+  - id: u001
+    question: "REPLACE ME — right domain, but a fact the corpus never states."
+    kind: unanswerable
+    tags: [plausible-adjacent]
+
+  - id: u002
+    question: "REPLACE ME — asks for a figure from a year not covered."
+    kind: unanswerable
+    tags: [out-of-range]
+
+  - id: u003
+    question: "REPLACE ME — presupposes an entity that does not exist."
+    kind: unanswerable
+    tags: [false-premise]
