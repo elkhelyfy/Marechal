@@ -156,7 +156,7 @@ export default function DocsPage() {
             <CodeBlock
               label="http"
               language="http"
-              code={`Authorization: Bearer mar_prod_vZlS8kQ2xN7pR4tW9mB3`}
+              code={`Authorization: Bearer <your-api-key>`}
             />
 
             <h3 className="mt-6 font-display text-base font-bold text-ink">
